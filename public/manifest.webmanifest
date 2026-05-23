@@ -1,0 +1,19 @@
+{
+  "name": "潮汐 · 入眠",
+  "short_name": "入眠",
+  "description": "22:20 放下屏幕，22:40 准备入眠",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1828",
+  "theme_color": "#1a2840",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

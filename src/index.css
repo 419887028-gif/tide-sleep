@@ -1,0 +1,349 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  --text-primary: rgba(248, 244, 238, 0.94);
+  --text-secondary: rgba(220, 228, 240, 0.62);
+  --text-muted: rgba(180, 195, 220, 0.45);
+
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --stroke: rgba(255, 255, 255, 0.12);
+
+  --accent-moon: #c8dff5;
+  --accent-tide: #7eb8d4;
+  --accent-warm: #e8c4a8;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: #0f1828;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+}
+
+.app {
+  position: relative;
+  min-height: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: calc(20px + var(--safe-top)) 24px calc(28px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.app-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  opacity: 0.92;
+}
+
+.app-subtitle {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.streak-pill {
+  text-align: right;
+  padding-top: 4px;
+}
+
+.streak-number {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent-moon);
+}
+
+.streak-label {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+.energy-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 4px;
+}
+
+.energy-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-transform: none;
+}
+
+.status-line {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.rituals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ritual-card {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.2s ease;
+  text-align: left;
+}
+
+.ritual-card:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.ritual-card:not(:disabled):hover {
+  background: var(--surface-hover);
+}
+
+.ritual-card.done {
+  border-color: rgba(126, 184, 212, 0.35);
+  background: rgba(126, 184, 212, 0.08);
+}
+
+.ritual-card:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ritual-card.primary:not(.done) {
+  border-color: rgba(200, 223, 245, 0.28);
+  background: rgba(200, 223, 245, 0.07);
+}
+
+.ritual-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.ritual-info p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.ritual-time {
+  font-size: 0.85rem;
+  color: var(--accent-tide);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ritual-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--stroke);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.ritual-card.done .ritual-check {
+  border-color: var(--accent-tide);
+  background: rgba(126, 184, 212, 0.25);
+}
+
+.ritual-check svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.3s ease;
+}
+
+.ritual-card.done .ritual-check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.week-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.week-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.3s ease;
+}
+
+.week-day.done .week-dot {
+  background: var(--accent-tide);
+  box-shadow: 0 0 12px rgba(126, 184, 212, 0.5);
+}
+
+.week-day.partial .week-dot {
+  background: var(--accent-warm);
+  opacity: 0.85;
+}
+
+.week-day.today .week-dot {
+  outline: 1px solid rgba(200, 223, 245, 0.5);
+  outline-offset: 3px;
+}
+
+.week-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.freeze-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.freeze-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.freeze-title {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+}
+
+.freeze-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  max-width: 220px;
+  line-height: 1.5;
+}
+
+.freeze-shields {
+  display: flex;
+  gap: 6px;
+}
+
+.freeze-shield {
+  width: 22px;
+  height: 28px;
+  border-radius: 6px 6px 10px 10px;
+  border: 1px solid rgba(200, 223, 245, 0.35);
+  background: linear-gradient(
+    180deg,
+    rgba(200, 223, 245, 0.2) 0%,
+    rgba(126, 184, 212, 0.08) 100%
+  );
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.freeze-shield.active {
+  opacity: 1;
+}
+
+.freeze-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease;
+}
+
+.freeze-btn:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.freeze-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  margin-top: auto;
+  padding-top: 8px;
+}
